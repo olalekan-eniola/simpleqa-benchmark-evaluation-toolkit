@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simpleqa-benchmark-evaluation-toolkit"
+version = "1.0.0"
+description = "A small toolkit for summarising human factual QA benchmark evaluations."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Olalekan Eniola"}]
+
+[project.scripts]
+simpleqa-eval = "simpleqa_eval.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
