@@ -1,0 +1,9 @@
+question_id,question,reference_answer,model_answer,label,reviewer_notes
+SQA-DEMO-001,What is the capital of Australia?,Canberra,Canberra,Correct,Matches the reference answer.
+SQA-DEMO-002,Which planet is commonly called the Red Planet?,Mars,Mars,Correct,Matches the reference answer.
+SQA-DEMO-003,In what year did Apollo 11 land humans on the Moon?,1969,1969,Correct,Matches the reference year.
+SQA-DEMO-004,What is the chemical symbol for gold?,Au,Ag,Incorrect,"The response gives the symbol for silver, not gold."
+SQA-DEMO-005,What is the largest ocean on Earth?,Pacific Ocean,,Not Attempted,The model did not provide an answer.
+SQA-DEMO-006,What is the smallest prime number?,2,1,Incorrect,One is not a prime number.
+SQA-DEMO-007,Which element has atomic number 8?,Oxygen,Oxygen,Correct,Matches the reference answer.
+SQA-DEMO-008,Who is traditionally credited as the author of The Odyssey?,Homer,Homer,Correct,Matches the conventional attribution used in this demonstration.
