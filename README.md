@@ -8,6 +8,12 @@ This project demonstrates a structured workflow for reviewing model answers for 
 
 **Important scope note:** This repository is an independent portfolio project. It is not an OpenAI product, is not affiliated with OpenAI, and does not contain or redistribute the official SimpleQA dataset. The included CSV contains synthetic demonstration records. The tool summarises reviewer-entered labels; it does not independently determine whether an answer is true.
 
+## Case study and sample results
+
+![Synthetic demonstration results for the sample CSV](docs/images/simpleqa-results.svg)
+
+Read the [full case study](docs/case-study.md) for the evaluation methodology, sample metrics, error-review examples, implementation details and limitations.
+
 ## What it does
 
 - Reads a CSV of questions, reference answers, model answers and reviewer labels.
@@ -22,7 +28,10 @@ This project demonstrates a structured workflow for reviewing model answers for 
 .
 ├── data/
 │   └── sample_evaluations.csv
-├── reports/
+├── docs/
+│   ├── case-study.md
+│   └── images/
+│       └── simpleqa-results.svg
 ├── src/
 │   └── simpleqa_eval/
 │       ├── __init__.py
@@ -30,8 +39,7 @@ This project demonstrates a structured workflow for reviewing model answers for 
 │       └── evaluator.py
 ├── tests/
 │   └── test_evaluator.py
-├── pyproject.toml
-└── README.md
+└── pyproject.toml
 ```
 
 ## Requirements
@@ -77,37 +85,11 @@ The reviewer is responsible for checking the answer against reliable reference m
 
 The report also includes the raw count for each label. Percentages are rounded to two decimal places.
 
-## Example output
-
-```json
-{
-  "total_questions": 8,
-  "correct": 5,
-  "incorrect": 2,
-  "not_attempted": 1,
-  "overall_accuracy_percent": 62.5,
-  "attempted_accuracy_percent": 71.43,
-  "not_attempted_rate_percent": 12.5
-}
-```
-
-The example above is illustrative; the actual output is calculated from the CSV.
-
 ## Run tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
-
-## Evaluation workflow
-
-1. Select a factual question and a trusted reference answer.
-2. Capture the model-generated response without changing its meaning.
-3. Compare the response with the reference answer and any necessary source material.
-4. Assign one of the three evaluation labels.
-5. Record a concise reason in `reviewer_notes`.
-6. Run the toolkit to summarise the evaluation set.
-7. Review incorrect and not-attempted cases for recurring weaknesses.
 
 ## Limitations and responsible use
 
@@ -118,4 +100,4 @@ python -m unittest discover -s tests -v
 
 ## Portfolio transparency
 
-This repository is an independent portfolio demonstration. Review and understand the implementation before discussing it in an interview; the sample records are synthetic and the repository does not claim official benchmark ownership or affiliation.
+This repository is an independent portfolio demonstration. The case study's sample results are synthetic and should be kept separate from any real benchmark evaluation results or confidential task data.
